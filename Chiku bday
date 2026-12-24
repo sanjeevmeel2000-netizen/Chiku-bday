@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Chikuu (Shlesha)! 🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Playful & Romantic Vibe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif'],
+                        hand: ['Dancing Script', 'cursive'],
+                    },
+                    colors: {
+                        blush: '#FFE5EC',
+                        roseSoft: '#FF8FAB',
+                        roseDeep: '#FB6F92',
+                        cream: '#FFF9F0',
+                        peach: '#FFD6BA',
+                        lavender: '#E2D4F0',
+                        cocoa: '#5A3D4C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFE5EC 50%, #F3E8FF 100%);
+            color: #5A3D4C;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Poppins', sans-serif;
+        }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFE5EC 50%, #F3E8FF 100%);
+            color: #5A3D4C;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Floating Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(4deg); }
+        }
+
+        @keyframes floatFast {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.7; }
+            100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+        }
+
+        .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+        .animate-float-fast { animation: floatFast 2.5s ease-in-out infinite; }
+        .animate-wiggle { animation: wiggle 1.8s ease-in-out infinite; }
+        .animate-bounce-soft { animation: bounceSoft 2s ease-in-out infinite; }
+
+        /* Background floating elements */
+        .bg-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: riseUp linear infinite;
+            user-select: none;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Gift Box Lid Animation */
+        .gift-box:hover .gift-lid {
+            transform: translateY(-12px) rotate(-6deg);
+        }
+        .gift-lid {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Candle Flame */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+            50% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.04, 0.96) rotate(3deg); opacity: 0.92; }
+        }
+        .flame {
+            animation: flicker 0.55s infinite alternate;
+            transform-origin: bottom center;
+        }
+        .flame-out {
+            opacity: 0;
+            transform: scale(0) translateY(-10px);
+            transition: all 0.4s ease;
+        }
+
+        /* Smoke Puff */
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+            100% { transform: translateY(-45px) scale(2); opacity: 0; }
+        }
+        .smoke {
+            animation: smokeRise 1.4s ease-out forwards;
+        }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Polaroid Card */
+        .polaroid {
+            background: #ffffff;
+            padding: 0.75rem 0.75rem 2.25rem 0.75rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 12px 28px rgba(90, 61, 76, 0.14);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 18px 36px rgba(251, 111, 146, 0.25);
+            z-index: 20;
+        }
+
+        /* Cute Range Slider */
+        input[type=range].vibe-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 16px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #FFD6BA 0%, #FF8FAB 50%, #FB6F92 100%);
+            outline: none;
+        }
+        input[type=range].vibe-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 4px solid #FB6F92;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(251, 111, 146, 0.4);
+            transition: transform 0.2s;
+        }
+        input[type=range].vibe-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Pop Emoji burst */
+        @keyframes popFloat {
+            0% { transform: translate(-50%, 0) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), -120px) scale(1.3); opacity: 0; }
+        }
+        .emoji-pop {
+            position: fixed;
+            pointer-events: none;
+            z-index: 90;
+            animation: popFloat 1.2s ease-out forwards;
+        }
+
+        /* Smooth Reveal */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide scrollbars inside textareas gracefully */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #FF8FAB; border-radius: 99px; }
+
+        /* Drag-over highlight */
+        .drag-active {
+            border-color: #FB6F92 !important;
+            background-color: #FFE5EC !important;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-roseSoft/40 selection:text-cocoa">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Background Floating Hearts/Balloons Container -->
+    <div id="bg-particles"></div>
+
+    <!-- Floating Sound Toggle Button (Visible after Entry) -->
+    <button id="sound-toggle" onclick="toggleMusic()" class="hidden fixed bottom-5 right-5 z-50 bg-white/90 backdrop-blur-md border-2 border-roseSoft text-roseDeep px-4 py-3 rounded-full shadow-lg hover:scale-105 active:scale-95 transition flex items-center gap-2 font-display font-medium text-sm">
+        <span id="sound-icon">🎵</span>
+        <span id="sound-label">Music: Off</span>
+    </button>
+
+    <!-- Toast Message Box (No alert() allowed) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden bg-white/95 backdrop-blur-md border-2 border-roseSoft text-cocoa px-5 py-3 rounded-2xl shadow-xl font-semibold text-sm flex items-center gap-2 transition-all">
+        <span id="toast-emoji">✨</span>
+        <span id="toast-msg">Message</span>
+    </div>
+
+    <!-- ==========================================
+         1. GRAND SURPRISE ENTRY SCREEN
+    =========================================== -->
+    <div id="entry-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#FFF9F0] via-[#FFE5EC] to-[#F3E8FF] transition-opacity duration-700">
+        <!-- Decorative sparkles -->
+        <div class="text-3xl md:text-4xl mb-2 animate-bounce-soft">✨ 💖 ✨</div>
+        
+        <p class="font-display text-roseDeep font-medium tracking-wide uppercase text-xs sm:text-sm bg-white/70 px-4 py-1.5 rounded-full shadow-sm mb-5">
+            Ek chota sa special surprise sirf tumhare liye!
+        </p>
+
+        <!-- Interactive Cute Gift Box SVG -->
+        <button onclick="openSurprise()" class="gift-box group focus:outline-none mb-7 cursor-pointer" aria-label="Open Birthday Surprise">
+            <svg width="170" height="170" viewBox="0 0 200 200" class="mx-auto drop-shadow-xl animate-float">
+                <!-- Lid -->
+                <g class="gift-lid">
+                    <!-- Bow Loops -->
+                    <path d="M100 55 C75 20, 45 35, 65 55 C75 62, 90 58, 100 55 Z" fill="#FB6F92" />
+                    <path d="M100 55 C125 20, 155 35, 135 55 C125 62, 110 58, 100 55 Z" fill="#FF8FAB" />
+                    <circle cx="100" cy="54" r="9" fill="#FF4D79" />
+                    <!-- Lid Base -->
+                    <rect x="28" y="55" width="144" height="32" rx="10" fill="#FF8FAB" />
+                    <rect x="88" y="55" width="24" height="32" fill="#FFF9F0" opacity="0.9" />
+                </g>
+                <!-- Box Body -->
+                <rect x="38" y="87" width="124" height="88" rx="12" fill="#FB6F92" />
+                <rect x="88" y="87" width="24" height="88" fill="#FFF9F0" opacity="0.9" />
+                <!-- Cute Sparkles on Box -->
+                <circle cx="62" cy="115" r="5" fill="#FFE5EC" opacity="0.8" />
+                <circle cx="140" cy="145" r="6" fill="#FFE5EC" opacity="0.7" />
+                <circle cx="58" cy="152" r="3" fill="#FFF9F0" opacity="0.9" />
+            </svg>
+        </button>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-cocoa mb-3 leading-tight">
+            Happy Birthday, Chikuu! 🎉
+        </h1>
+        <p class="text-cocoa/80 max-w-md text-sm sm:text-base mb-8 font-medium">
+            Aaj duniya ki sabse bubbly aur mast ladki <strong class="text-roseDeep">Shlesha Chaturvedi</strong> ka din hai. Tap karo aur dekho kya chhupa hai!
+        </p>
+
+        <button onclick="openSurprise()" class="bg-gradient-to-r from-roseDeep to-roseSoft text-white font-display font-semibold text-base sm:text-xl px-8 py-4 rounded-full shadow-[0_10px_25px_rgba(251,111,146,0.45)] hover:shadow-[0_14px_30px_rgba(251,111,146,0.6)] hover:-translate-y-1 active:translate-y-0 transition-all animate-bounce-soft flex items-center gap-2">
+            Tap to open your surprise, Shlesha 🎁
+        </button>
+    </div>
+
+    <!-- ==========================================
+         MAIN CONTENT (Revealed after Entry)
+    =========================================== -->
+    <main id="main-content" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-20 sm:space-y-24">
+
+        <!-- ==========================================
+             2. HERO SECTION
+        =========================================== -->
+        <section class="text-center pt-4 sm:pt-8 fade-in-up">
+            <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-roseSoft/50 px-5 py-2 rounded-full shadow-sm mb-6">
+                <span class="animate-wiggle inline-block">🎈</span>
+                <span class="font-display font-semibold text-roseDeep text-xs sm:text-sm tracking-wide uppercase">It's Your Special Day!</span>
+                <span class="animate-wiggle inline-block">🎈</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-cocoa leading-tight mb-4 drop-shadow-sm">
+                Happy Birthday,<br>
+                <span class="bg-gradient-to-r from-roseDeep via-[#FF6B9A] to-[#B388EB] bg-clip-text text-transparent font-serif italic">
+                    Meri Chikuu! 🎉
+                </span>
+            </h1>
+            <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-roseDeep/80 font-semibold mb-4">
+                Shlesha Chaturvedi • The Cutest Human Alive
+            </p>
+
+            <p class="text-base sm:text-xl text-cocoa/85 font-medium max-w-2xl mx-auto mb-8 leading-relaxed">
+                Duniya ki sabse mast, bubbly, pure din fudakti rehne wali aur sabse pyaari ladki ke naam! Aaj ka din sirf aur sirf tumhari smile ke liye hai, Chikuu. 💖
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="scrollToSection('cake-section')" class="bg-roseDeep text-white font-display font-medium px-6 py-3 rounded-full shadow-md hover:bg-[#e85d82] hover:scale-105 active:scale-95 transition">
+                    🎂 Cake Kato!
+                </button>
+                <button onclick="scrollToSection('gallery-section')" class="bg-white text-roseDeep border-2 border-roseSoft font-display font-medium px-6 py-3 rounded-full shadow-sm hover:bg-blush hover:scale-105 active:scale-95 transition">
+                    📸 Hamari Yaadein
+                </button>
+                <button onclick="burstConfetti(); spawnEmojiBurst(event, ['💖','🎉','✨','🥳'])" class="bg-lavender text-cocoa font-display font-medium px-6 py-3 rounded-full shadow-sm hover:scale-105 active:scale-95 transition">
+                    ✨ More Confetti!
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. INTERACTIVE VIRTUAL CAKE & CANDLE BLOW
+        =========================================== -->
+        <section id="cake-section" class="bg-white/75 backdrop-blur-md border-2 border-white rounded-[2rem] p-6 sm:p-10 shadow-xl text-center relative overflow-hidden">
+            <div class="absolute -top-8 -right-8 text-7xl opacity-15 pointer-events-none">🎂</div>
+            <div class="absolute -bottom-8 -left-8 text-7xl opacity-15 pointer-events-none">✨</div>
+
+            <span class="font-display text-xs sm:text-sm uppercase tracking-wider text-roseDeep bg-blush px-4 py-1 rounded-full font-semibold">
+                Virtual Celebration
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa mt-3 mb-2">
+                Make a wish, Chikuu! 🕯️
+            </h2>
+            <p class="text-cocoa/75 text-sm sm:text-base mb-8 max-w-lg mx-auto">
+                Shlesha, aankhein band karo, dil se ek pyaari si wish maango, aur button daba kar candles phoonk do!
+            </p>
+
+            <!-- Cute Layered Cake SVG -->
+            <div class="relative w-64 sm:w-72 mx-auto mb-6 select-none">
+                <svg viewBox="0 0 260 220" class="w-full h-auto drop-shadow-lg">
+                    <!-- Plate -->
+                    <ellipse cx="130" cy="200" rx="115" ry="16" fill="#E2D4F0" />
+                    <ellipse cx="130" cy="196" rx="108" ry="12" fill="#FFFFFF" />
+
+                    <!-- Bottom Layer -->
+                    <rect x="40" y="135" width="180" height="60" rx="12" fill="#FF8FAB" />
+                    <path d="M40 148 Q62 166 84 148 T128 148 T172 148 T220 148 L220 135 Q130 135 40 135 Z" fill="#FFF9F0" />
+                    <!-- Sprinkles Bottom -->
+                    <circle cx="70" cy="172" r="4" fill="#FFD6BA" />
+                    <circle cx="105" cy="178" r="3.5" fill="#FFF9F0" />
+                    <circle cx="145" cy="170" r="4" fill="#E2D4F0" />
+                    <circle cx="185" cy="176" r="4" fill="#FFD6BA" />
+
+                    <!-- Top Layer -->
+                    <rect x="65" y="85" width="130" height="52" rx="12" fill="#FB6F92" />
+                    <path d="M65 98 Q82 114 98 98 T130 98 T162 98 T195 98 L195 85 Q130 85 65 85 Z" fill="#FFE5EC" />
+                    <!-- Cute Eyes & Smile on Cake -->
+                    <circle cx="110" cy="117" r="4" fill="#5A3D4C" />
+                    <circle cx="150" cy="117" r="4" fill="#5A3D4C" />
+                    <circle cx="108" cy="115.5" r="1.4" fill="#FFFFFF" />
+                    <circle cx="148" cy="115.5" r="1.4" fill="#FFFFFF" />
+                    <path d="M122 121 Q130 129 138 121" stroke="#5A3D4C" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    <!-- Rosy Cheeks -->
+                    <ellipse cx="99" cy="122" rx="5" ry="3" fill="#FFD6BA" opacity="0.9" />
+                    <ellipse cx="161" cy="122" rx="5" ry="3" fill="#FFD6BA" opacity="0.9" />
+
+                    <!-- Candles -->
+                    <!-- Candle 1 -->
+                    <rect x="92" y="50" width="10" height="36" rx="4" fill="#FFD6BA" />
+                    <line x1="92" y1="62" x2="102" y2="58" stroke="#FFFFFF" stroke-width="2.5" />
+                    <line x1="92" y1="74" x2="102" y2="70" stroke="#FFFFFF" stroke-width="2.5" />
+                    <!-- Candle 2 (Center) -->
+                    <rect x="125" y="42" width="10" height="44" rx="4" fill="#E2D4F0" />
+                    <line x1="125" y1="54" x2="135" y2="50" stroke="#FFFFFF" stroke-width="2.5" />
+                    <line x1="125" y1="66" x2="135" y2="62" stroke="#FFFFFF" stroke-width="2.5" />
+                    <!-- Candle 3 -->
+                    <rect x="158" y="50" width="10" height="36" rx="4" fill="#FFE5EC" />
+                    <line x1="158" y1="62" x2="168" y2="58" stroke="#FB6F92" stroke-width="2" />
+                    <line x1="158" y1="74" x2="168" y2="70" stroke="#FB6F92" stroke-width="2" />
+
+                    <!-- Wicks -->
+                    <line x1="97" y1="45" x2="97" y2="50" stroke="#5A3D4C" stroke-width="2" />
+                    <line x1="130" y1="37" x2="130" y2="42" stroke="#5A3D4C" stroke-width="2" />
+                    <line x1="163" y1="45" x2="163" y2="50" stroke="#5A3D4C" stroke-width="2" />
+
+                    <!-- Flames -->
+                    <g id="flames-group">
+                        <path class="flame" d="M97 24 C104 34, 102 45, 97 45 C92 45, 90 34, 97 24 Z" fill="#FFB703" />
+                        <path class="flame" d="M97 30 C100 36, 99 44, 97 44 C95 44, 94 36, 97 30 Z" fill="#FFF9F0" />
+
+                        <path class="flame" d="M130 16 C137 26, 135 37, 130 37 C125 37, 123 26, 130 16 Z" fill="#FFB703" />
+                        <path class="flame" d="M130 22 C133 28, 132 36, 130 36 C128 36, 127 28, 130 22 Z" fill="#FFF9F0" />
+
+                        <path class="flame" d="M163 24 C170 34, 168 45, 163 45 C158 45, 156 34, 163 24 Z" fill="#FFB703" />
+                        <path class="flame" d="M163 30 C166 36, 165 44, 163 44 C161 44, 160 36, 163 30 Z" fill="#FFF9F0" />
+                    </g>
+
+                    <!-- Smoke Container -->
+                    <g id="smoke-group"></g>
+                </svg>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+                <button id="blow-btn" onclick="blowCandles()" class="bg-gradient-to-r from-[#FFB703] to-roseDeep text-white font-display font-semibold text-base sm:text-lg px-7 py-3.5 rounded-full shadow-lg hover:scale-105 active:scale-95 transition">
+                    Make a Wish & Blow Candles 🎂
+                </button>
+                <button id="relight-btn" onclick="relightCandles()" class="hidden bg-white text-roseDeep border-2 border-roseSoft font-display font-semibold text-base px-6 py-3 rounded-full shadow-sm hover:bg-blush transition">
+                    Phir se jalao 🕯️
+                </button>
+            </div>
+
+            <div id="wish-message" class="hidden mt-6 bg-blush/80 border-2 border-roseSoft/60 text-cocoa rounded-2xl p-4 max-w-md mx-auto fade-in-up">
+                <p class="font-display font-bold text-lg text-roseDeep">Make a wish, Chikuu! Tumhari har dua poori ho! 🎉💖</p>
+                <p class="text-sm mt-1">Hamesha aise hi hasti, koodti aur fudakti raho meri jaan Shlesha!</p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. LIVE PHOTO GALLERY WITH REAL UPLOAD
+        =========================================== -->
+        <section id="gallery-section" class="space-y-6">
+            <div class="text-center">
+                <span class="font-display text-xs sm:text-sm uppercase tracking-wider text-roseDeep bg-white/80 px-4 py-1 rounded-full font-semibold shadow-sm">
+                    Cute Polaroid Wall
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa mt-3 mb-2">
+                    Chikuu ki Pyaari Yaadein 📸
+                </h2>
+                <p class="text-cocoa/75 text-sm sm:text-base max-w-xl mx-auto">
+                    Yahan Shlesha ki sabse cute aur favourite photos upload karo! Har photo ek pyaare Polaroid frame mein saj jaayegi. ✨
+                </p>
+            </div>
+
+            <!-- Upload Dropzone -->
+            <div id="dropzone" class="bg-white/80 backdrop-blur-sm border-3 border-dashed border-roseSoft/70 rounded-3xl p-6 sm:p-8 text-center transition-all cursor-pointer hover:bg-blush/40" onclick="document.getElementById('photo-input').click()">
+                <input type="file" id="photo-input" accept="image/*" multiple class="hidden" onchange="handleFileSelect(event)">
+                <input type="file" id="replace-photo-input" accept="image/*" class="hidden" onchange="handleReplaceFileSelect(event)">
+                <div class="text-4xl mb-2 animate-bounce-soft">📷💕</div>
+                <p class="font-display font-semibold text-lg text-cocoa mb-1">
+                    Add or Replace Her Cute Photos ✨
+                </p>
+                <p class="text-xs sm:text-sm text-cocoa/70 mb-4">
+                    Chikuu ki 8 photos captions ke saath ready hain! Nayi photos add karni ho ya kisi frame ko replace karna ho toh yahan tap karo.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="inline-block bg-roseDeep text-white font-display font-medium text-sm px-5 py-2.5 rounded-full shadow-md hover:bg-[#e85d82] transition">
+                        Choose Photos from Device
+                    </span>
+                    <button type="button" onclick="event.stopPropagation(); resetDefaultPhotos();" class="inline-block bg-white text-roseDeep border-2 border-roseSoft font-display font-medium text-sm px-5 py-2.5 rounded-full shadow-sm hover:bg-blush transition">
+                        Restore 8 Default Slots
+                    </button>
+                </div>
+                <p class="text-[11px] text-cocoa/55 mt-3">
+                    Tip: Photo ke neeche caption edit kar sakte ho, ya frame ke 🔄 icon se us photo ko replace kar sakte ho.
+                </p>
+            </div>
+
+            <!-- Polaroid Grid -->
+            <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-7 pt-4 px-2">
+                <!-- Populated dynamically via JS (pre-loaded with 8 Chikuu slots) -->
+            </div>
+
+            <!-- Add More Photos Button -->
+            <div class="text-center pt-2">
+                <button type="button" onclick="document.getElementById('photo-input').click()" class="inline-flex items-center gap-2 bg-white text-roseDeep border-2 border-roseSoft font-display font-semibold text-sm sm:text-base px-6 py-3 rounded-full shadow-sm hover:bg-blush hover:scale-105 active:scale-95 transition">
+                    ➕ Add More Photos (+)
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. CUTE "MOOD / VIBE METER" MINI-GAME
+        =========================================== -->
+        <section class="bg-white/80 backdrop-blur-md border-2 border-white rounded-[2rem] p-6 sm:p-10 shadow-xl text-center">
+            <span class="font-display text-xs sm:text-sm uppercase tracking-wider text-roseDeep bg-lavender px-4 py-1 rounded-full font-semibold">
+                Fun Vibe Check
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa mt-3 mb-2">
+                Aaj Kitna Fudak Rahi Ho? 😆
+            </h2>
+            <p class="text-cocoa/75 text-sm sm:text-base mb-8">
+                Slider ghumaao ya neeche buttons tap karke apna birthday energy level batao!
+            </p>
+
+            <div class="max-w-lg mx-auto space-y-6">
+                <div class="text-6xl sm:text-7xl transition-transform duration-200" id="vibe-emoji">🤩</div>
+                
+                <div class="px-2">
+                    <input type="range" min="1" max="100" value="85" id="vibe-slider" class="vibe-slider" oninput="updateVibe(this.value)">
+                    <div class="flex justify-between text-xs font-semibold text-cocoa/60 mt-2">
+                        <span>Thoda shaant (0%)</span>
+                        <span>Full Party Mode! (100%)</span>
+                    </div>
+                </div>
+
+                <div class="bg-cream border-2 border-peach rounded-2xl p-4 min-h-[76px] flex items-center justify-center">
+                    <p id="vibe-text" class="font-display font-semibold text-base sm:text-lg text-cocoa">
+                        Pure room mein ghoom-ghoom kar dance chal raha hai! 💃✨
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+                    <button onclick="setVibePreset(25, event)" class="bg-peach/60 hover:bg-peach text-cocoa font-display text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition">Thodi sleepy 😴</button>
+                    <button onclick="setVibePreset(60, event)" class="bg-blush hover:bg-roseSoft/50 text-cocoa font-display text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition">Cute & smiling 😊</button>
+                    <button onclick="setVibePreset(90, event)" class="bg-lavender hover:bg-purple-200 text-cocoa font-display text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition">Full fudakna mode! 🐰</button>
+                    <button onclick="setVibePreset(100, event)" class="bg-roseDeep hover:bg-[#e85d82] text-white font-display text-xs sm:text-sm font-medium px-4 py-2 rounded-full shadow-sm transition">Rocket Energy! 🚀</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6.5. FUTURE DR. CHIKUU (NEET WISH & MOTIVATION)
+        =========================================== -->
+        <section id="neet-section" class="bg-gradient-to-br from-[#F0FDF9] via-white to-[#FFE5EC] backdrop-blur-md border-2 border-emerald-200/80 rounded-[2rem] p-6 sm:p-10 shadow-xl text-center relative overflow-hidden">
+            <!-- Subtle decorative medical icons -->
+            <div class="absolute -top-6 -right-6 text-7xl opacity-15 pointer-events-none">🩺</div>
+            <div class="absolute -bottom-6 -left-6 text-7xl opacity-15 pointer-events-none">✨</div>
+
+            <span class="font-display text-xs sm:text-sm uppercase tracking-wider text-emerald-700 bg-emerald-100 px-4 py-1.5 rounded-full font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                🩺 Future Doctor Loading...
+            </span>
+
+            <!-- Cute Stethoscope Badge -->
+            <div class="w-20 h-20 mx-auto mt-5 mb-3 rounded-full bg-white border-4 border-emerald-200 shadow-md flex items-center justify-center text-4xl animate-bounce-soft">
+                👩‍⚕️
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-cocoa mb-2">
+                Future <span class="text-emerald-600 font-serif italic">Dr. Shlesha Chaturvedi!</span>
+            </h2>
+            <p class="text-cocoa/80 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-6">
+                Meri pyaari <strong>Chikuu</strong>, mujhe tumhari mehnat par poora bharosa aur bahut garv hai! Dil se dua hai ki <strong>ess baar tumhara NEET exam zaroor clear ho</strong> aur tum ek zabardast top rank lekar aao. Tumhare future patients sach mein bahut lucky honge ki unhe tumhare jaisi cute, kind aur brilliant doctor milegi! 💖
+            </p>
+
+            <!-- Interactive Blessing / Motivation Card -->
+            <div class="max-w-md mx-auto bg-white/90 border-2 border-emerald-200/70 rounded-2xl p-4 mb-6 shadow-sm min-h-[76px] flex flex-col items-center justify-center">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-emerald-600 mb-1">Aaj ki Good Luck Wish</p>
+                <p id="neet-blessing-text" class="font-display font-bold text-base sm:text-lg text-cocoa transition-all duration-300">
+                    All India Rank Loading...! 🏆✨
+                </p>
+            </div>
+
+            <button onclick="sendNeetBlessing(event)" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-semibold text-base sm:text-lg px-7 py-3.5 rounded-full shadow-[0_10px_24px_rgba(16,185,129,0.35)] hover:shadow-[0_14px_28px_rgba(16,185,129,0.5)] hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2">
+                Send Good Luck & Blessings 🍀
+            </button>
+        </section>
+
+        <!-- ==========================================
+             7. HEARTFELT BIRTHDAY LETTER
+        =========================================== -->
+        <section id="letter-section" class="relative max-w-2xl mx-auto">
+            <div class="bg-cream border-2 border-peach/80 rounded-[2rem] p-7 sm:p-11 shadow-xl relative overflow-hidden">
+                <!-- Cute Envelope Tape Accent -->
+                <div class="w-24 h-6 bg-roseSoft/40 rounded-sm absolute -top-2 left-1/2 -translate-x-1/2 rotate-2"></div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">💌</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Ek Chhota sa Letter</h2>
+                    </div>
+                    <button id="edit-letter-btn" onclick="toggleLetterEdit()" class="text-xs font-display font-semibold text-roseDeep bg-blush hover:bg-roseSoft/40 px-3 py-1.5 rounded-full transition">
+                        ✏️ Customize
+                    </button>
+                </div>
+
+                <!-- Read Mode -->
+                <div id="letter-display" class="font-hand text-2xl sm:text-3xl leading-relaxed text-cocoa/95 space-y-4 whitespace-pre-line"></div>
+
+                <!-- Edit Mode -->
+                <div id="letter-editor" class="hidden space-y-3">
+                    <textarea id="letter-textarea" rows="8" class="w-full p-4 rounded-2xl border-2 border-roseSoft/60 bg-white font-body text-sm sm:text-base text-cocoa focus:outline-none focus:border-roseDeep custom-scroll"></textarea>
+                    <div class="flex justify-end gap-2">
+                        <button onclick="cancelLetterEdit()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-cocoa/70 hover:bg-blush transition">Cancel</button>
+                        <button onclick="saveLetterEdit()" class="px-5 py-2 rounded-full text-xs sm:text-sm font-display font-semibold bg-roseDeep text-white shadow hover:bg-[#e85d82] transition">Save Message 💖</button>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-peach/60 flex items-center justify-between text-xs sm:text-sm text-cocoa/60 font-medium">
+                    <span>For Shlesha Chaturvedi (Chikuu) ✨</span>
+                    <span>Happy Birthday! 🎂</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-cocoa/60 text-xs sm:text-sm font-medium pb-6">
+            Meri cutest Chikuu (Shlesha Chaturvedi) ke liye dher saara pyaar • Always keep smiling! 💕
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+    =========================================== -->
+    <script>
+        /* ------------------------------------------
+           1. BACKGROUND FLOATING PARTICLES
+        ------------------------------------------- */
+        function createBackgroundParticles() {
+            const container = document.getElementById('bg-particles');
+            const emojis = ['💖', '💕', '✨', '🌸', '🎈', '⭐', '🩷'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('div');
+                el.className = 'bg-particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (16 + Math.random() * 18) + 'px';
+                el.style.animationDuration = (12 + Math.random() * 14) + 's';
+                el.style.animationDelay = (-Math.random() * 20) + 's';
+                el.style.opacity = 0.35 + Math.random() * 0.35;
+                container.appendChild(el);
+            }
+        }
+
+        /* ------------------------------------------
+           2. TOAST HELPER (No alert())
+        ------------------------------------------- */
+        let toastTimer = null;
+        function showToast(msg, emoji = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-emoji').textContent = emoji;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        /* ------------------------------------------
+           3. CANVAS CONFETTI ENGINE
+        ------------------------------------------- */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function burstConfetti(count = 130) {
+            const colors = ['#FB6F92', '#FF8FAB', '#FFD6BA', '#E2D4F0', '#FFB703', '#FFFFFF', '#FF4D79'];
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+                    y: canvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -Math.random() * 14 - 4,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.28,
+                    opacity: 1,
+                    shape: Math.random() > 0.4 ? 'rect' : 'circle'
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach((p, idx) => {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                if (p.y > canvas.height * 0.85) p.opacity -= 0.02;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                if (p.shape === 'rect') {
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            });
+
+            confettiPieces = confettiPieces.filter(p => p.opacity > 0 && p.y < canvas.height + 50);
+            if (confettiPieces.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        /* ------------------------------------------
+           4. GENTLE WEB AUDIO BIRTHDAY MUSIC SYNTH
+        ------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicTimeout = null;
+
+        // Happy Birthday Melody (note frequency in Hz, duration in beats)
+        const melody = [
+            [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+            [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+            [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 1.5],
+            [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2]
+        ];
+        let noteIdx = 0;
+
+        function playNextNote() {
+            if (!isMusicPlaying) return;
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const [freq, beats] = melody[noteIdx];
+            const duration = beats * 0.42;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.05);
+
+            noteIdx = (noteIdx + 1) % melody.length;
+            musicTimeout = setTimeout(playNextNote, duration * 1000 + 40);
+        }
+
+        function toggleMusic() {
+            isMusicPlaying = !isMusicPlaying;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            if (isMusicPlaying) {
+                icon.textContent = '🎶';
+                label.textContent = 'Music: On';
+                playNextNote();
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Music: Off';
+                clearTimeout(musicTimeout);
+            }
+        }
+
+        /* ------------------------------------------
+           5. ENTRY SURPRISE TRANSITION
+        ------------------------------------------- */
+        function openSurprise() {
+            burstConfetti(160);
+            const entry = document.getElementById('entry-screen');
+            const main = document.getElementById('main-content');
+            const soundBtn = document.getElementById('sound-toggle');
+
+            entry.style.opacity = '0';
+            setTimeout(() => {
+                entry.classList.add('hidden');
+                main.classList.remove('hidden');
+                soundBtn.classList.remove('hidden');
+                // Start gentle music automatically on user tap
+                if (!isMusicPlaying) toggleMusic();
+            }, 550);
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* ------------------------------------------
+           6. INTERACTIVE CAKE CANDLE BLOW
+        ------------------------------------------- */
+        let candlesLit = true;
+        function blowCandles() {
+            if (!candlesLit) return;
+            candlesLit = false;
+
+            const flames = document.querySelectorAll('#flames-group .flame');
+            flames.forEach(f => f.classList.add('flame-out'));
+
+            // Add cute smoke puffs
+            const smokeGroup = document.getElementById('smoke-group');
+            smokeGroup.innerHTML = `
+                <circle class="smoke" cx="97" cy="40" r="5" fill="#E2D4F0" />
+                <circle class="smoke" cx="130" cy="32" r="6" fill="#E2D4F0" style="animation-delay:0.1s" />
+                <circle class="smoke" cx="163" cy="40" r="5" fill="#E2D4F0" style="animation-delay:0.2s" />
+            `;
+
+            burstConfetti(150);
+            document.getElementById('blow-btn').classList.add('hidden');
+            document.getElementById('relight-btn').classList.remove('hidden');
+            document.getElementById('wish-message').classList.remove('hidden');
+            showToast('Yayy! Happy Birthday Chikuu! 🎉', '🎂');
+        }
+
+        function relightCandles() {
+            candlesLit = true;
+            const flames = document.querySelectorAll('#flames-group .flame');
+            flames.forEach(f => f.classList.remove('flame-out'));
+            document.getElementById('smoke-group').innerHTML = '';
+            document.getElementById('blow-btn').classList.remove('hidden');
+            document.getElementById('relight-btn').classList.add('hidden');
+            document.getElementById('wish-message').classList.add('hidden');
+        }
+
+        /* ------------------------------------------
+           7. POLAROID PHOTO GALLERY (8 Pre-loaded Slots + Upload/Replace + LocalStorage)
+        ------------------------------------------- */
+        const PHOTO_STORAGE_KEY = 'birthday_polaroid_photos_chikuu_v3';
+        const defaultCaptions = [
+            'Meri cutest Chikuu ❤️',
+            'Favorite smile ✨',
+            'Pure din fudakti hui 🐰',
+            'Shlesha being adorable 💕',
+            'Meri sabse mast vibe 🎶',
+            'Happiness in human form ☀️'
+        ];
+        const defaultPhotos = [
+            {
+                src: '',
+                caption: 'Sukoon wali smile 😌✨',
+                hint: 'Yellow kurti • River',
+                fallbackEmoji: '🌊☀️'
+            },
+            {
+                src: '',
+                caption: 'Golden hour glow ☀️💛',
+                hint: 'Yellow kurti • Golden hour',
+                fallbackEmoji: '✨😊'
+            },
+            {
+                src: '',
+                caption: 'Pataka vibes ✨🖤',
+                hint: 'Black & gold lehenga',
+                fallbackEmoji: '🖤✨'
+            },
+            {
+                src: '',
+                caption: 'Natural cuteness 🥹💗',
+                hint: 'Striped dress',
+                fallbackEmoji: '🌸💕'
+            },
+            {
+                src: '',
+                caption: 'Dil le gayi 🫠💘',
+                hint: 'Café look',
+                fallbackEmoji: '🥰☕'
+            },
+            {
+                src: '',
+                caption: 'Bindi & smile 🌸😊',
+                hint: 'Floral kurti • Bindi',
+                fallbackEmoji: '😄🔴'
+            },
+            {
+                src: '',
+                caption: 'Ghani naughty ho rhi ho! 😉',
+                hint: 'Naughty selfie',
+                fallbackEmoji: '😉🐰'
+            },
+            {
+                src: '',
+                caption: 'Simple & pretty 💙🌿',
+                hint: 'Light blue suit',
+                fallbackEmoji: '💙🌿'
+            }
+        ];
+        const tilts = [-3, 2, -2, 3, -1.5, 2.5, -2.5, 1.8];
+
+        let photos = [];
+        let replacingPhotoIndex = null;
+
+        function cloneDefaultPhotos() {
+            return defaultPhotos.map(item => ({ ...item, broken: false }));
+        }
+
+        function loadPhotos() {
+            try {
+                const saved = localStorage.getItem(PHOTO_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        photos = parsed.map((p, idx) => ({
+                            src: typeof p.src === 'string' ? p.src : '',
+                            caption: p.caption || defaultPhotos[idx % defaultPhotos.length].caption,
+                            hint: p.hint || (defaultPhotos[idx] ? defaultPhotos[idx].hint : 'Cute memory'),
+                            fallbackEmoji: p.fallbackEmoji || '📸💕',
+                            broken: false
+                        }));
+                        renderGallery();
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Fallback to default 8 slots if storage is unavailable
+            }
+            photos = cloneDefaultPhotos();
+            renderGallery();
+        }
+
+        function savePhotos() {
+            try {
+                localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(photos));
+            } catch (e) {
+                showToast('Photo dikh rahi hai! (Browser storage full ho gayi hai, reload pe clear ho sakti hai)', 'ℹ️');
+            }
+        }
+
+        function resetDefaultPhotos() {
+            photos = cloneDefaultPhotos();
+            try {
+                localStorage.removeItem(PHOTO_STORAGE_KEY);
+            } catch (e) {}
+            renderGallery();
+            showToast('Chikuu ki 8 default photos & captions restore ho gayin! 📸', '✨');
+        }
+
+        function triggerReplacePhoto(index) {
+            replacingPhotoIndex = index;
+            const input = document.getElementById('replace-photo-input');
+            input.value = '';
+            input.click();
+        }
+
+        function handleReplaceFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            const targetIdx = replacingPhotoIndex;
+            replacingPhotoIndex = null;
+            event.target.value = '';
+
+            if (!file || targetIdx === null || !file.type.startsWith('image/')) return;
+
+            compressImageFile(file, (compressedDataUrl) => {
+                if (!photos[targetIdx]) return;
+                photos[targetIdx].src = compressedDataUrl;
+                photos[targetIdx].broken = false;
+                savePhotos();
+                renderGallery();
+                showToast(`Photo #${targetIdx + 1} replace ho gayi! 🔄`, '💖');
+            });
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('polaroid-grid');
+            grid.innerHTML = '';
+
+            if (photos.length === 0) {
+                photos = cloneDefaultPhotos();
+            }
+
+            photos.forEach((photo, index) => {
+                const tilt = tilts[index % tilts.length];
+                const card = document.createElement('div');
+                card.className = 'polaroid relative group';
+                card.style.transform = `rotate(${tilt}deg)`;
+
+                const fallbackEmoji = photo.fallbackEmoji || '📸💕';
+                const hintText = photo.hint || 'Cute memory';
+                const hasImage = Boolean(photo.src) && !photo.broken;
+
+                const mediaHtml = hasImage
+                    ? `
+                        <img src="${photo.src}" alt="Chikuu Photo ${index + 1}" class="w-full h-full object-cover" onerror="markPhotoBroken(${index})" />
+                    `
+                    : `
+                        <button type="button" onclick="triggerReplacePhoto(${index})" class="w-full h-full bg-gradient-to-br from-blush/90 via-cream to-lavender/60 flex flex-col items-center justify-center p-4 text-center border-2 border-dashed border-roseSoft/80 hover:border-roseDeep hover:bg-blush transition cursor-pointer">
+                            <span class="bg-white/90 text-roseDeep font-display font-bold text-[11px] px-3 py-1 rounded-full shadow-sm mb-2">Photo ${index + 1}</span>
+                            <span class="text-4xl mb-2">${fallbackEmoji}</span>
+                            <span class="text-xs sm:text-sm font-display font-semibold text-cocoa leading-snug">📷 Photo lagane ke liye tap karo</span>
+                            <span class="text-[11px] font-medium text-roseDeep/85 mt-1.5 bg-white/70 px-2.5 py-0.5 rounded-full">${hintText}</span>
+                        </button>
+                    `;
+
+                card.innerHTML = `
+                    <div class="absolute -top-2.5 -right-2.5 z-10 flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                        <button type="button" onclick="triggerReplacePhoto(${index})" title="Upload / Replace photo" class="w-8 h-8 rounded-full bg-white text-roseDeep border border-roseSoft font-bold text-xs shadow-md hover:scale-110 flex items-center justify-center">
+                            🔄
+                        </button>
+                        <button type="button" onclick="deletePhoto(${index})" title="Remove photo" class="w-8 h-8 rounded-full bg-roseDeep text-white font-bold text-sm shadow-md hover:scale-110 flex items-center justify-center">
+                            ×
+                        </button>
+                    </div>
+                    <div class="w-full aspect-square bg-cream rounded-md overflow-hidden">
+                        ${mediaHtml}
+                    </div>
+                    <input type="text"
+                        value="${photo.caption.replace(/"/g, '&quot;')}"
+                        onchange="updateCaption(${index}, this.value)"
+                        class="w-full font-hand text-2xl text-center text-cocoa mt-3 bg-transparent focus:bg-blush/50 rounded-md px-2 py-1 focus:outline-none"
+                        title="Click to edit caption" />
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function markPhotoBroken(index) {
+            if (!photos[index] || photos[index].broken) return;
+            photos[index].broken = true;
+            renderGallery();
+        }
+
+        function compressImageFile(file, onDone) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 800;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    const tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = w;
+                    tempCanvas.height = h;
+                    const tCtx = tempCanvas.getContext('2d');
+                    tCtx.drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = tempCanvas.toDataURL('image/jpeg', 0.8);
+                    onDone(compressedDataUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            processFiles(files);
+            event.target.value = '';
+        }
+
+        function processFiles(files) {
+            if (!files || files.length === 0) return;
+            let added = 0;
+
+            Array.from(files).forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                compressImageFile(file, (compressedDataUrl) => {
+                    photos.push({
+                        src: compressedDataUrl,
+                        caption: defaultCaptions[Math.floor(Math.random() * defaultCaptions.length)],
+                        hint: 'Extra memory',
+                        fallbackEmoji: '📸💕',
+                        broken: false
+                    });
+                    savePhotos();
+                    renderGallery();
+                    added++;
+                    if (added === 1) showToast('Cute photo add ho gayi! 📸💕', '✨');
+                });
+            });
+        }
+
+        function updateCaption(index, newCaption) {
+            if (!photos[index]) return;
+            photos[index].caption = newCaption;
+            savePhotos();
+            showToast('Caption save ho gaya! ✏️', '💖');
+        }
+
+        function deletePhoto(index) {
+            photos.splice(index, 1);
+            savePhotos();
+            renderGallery();
+            showToast('Photo hata di gayi.', '🗑️');
+        }
+
+        // Drag & Drop Events
+        const dropzone = document.getElementById('dropzone');
+        ['dragenter', 'dragover'].forEach(evtName => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                dropzone.classList.add('drag-active');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evtName => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('drag-active');
+            });
+        });
+        dropzone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            if (dt && dt.files) processFiles(dt.files);
+        });
+
+        /* ------------------------------------------
+           8. FLIP CARDS DATA & RENDER
+        ------------------------------------------- */
+        const reasons = [
+            { title: 'Chikuu ki Energy ✨', emoji: '⚡', color: 'from-[#FFD6BA] to-[#FFE5EC]', back: 'Pure din bina thake fudakti rehti hai aur sabka mood turant fresh kar deti hai!' },
+            { title: 'Shlesha ki Smile 😊', emoji: '🌸', color: 'from-[#FFE5EC] to-[#FFCAD4]', back: 'Ek smile se mere saare tension gayab ho jaate hain.' },
+            { title: 'Overload Cuteness 🥺', emoji: '🧸', color: 'from-[#E2D4F0] to-[#F3E8FF]', back: 'Itni cute kaise ho sakti ho Chikuu? Legally ban hona chahiye!' },
+            { title: 'Tera Mast Vibe 🎶', emoji: '🎧', color: 'from-[#FFF9F0] to-[#FFD6BA]', back: 'Tere saath har boring din bhi ek party ban jaata hai.' },
+            { title: 'Tera Pyaara Dil ❤️', emoji: '💖', color: 'from-[#FFCAD4] to-[#FFB3C6]', back: 'Upar se jitni shararti, andar se utni hi zyada caring aur pure-hearted.' },
+            { title: 'Mere Liye Lucky 🍀', emoji: '🌟', color: 'from-[#E2F0CB] to-[#FFF9F0]', back: 'Shlesha, tu meri zindagi ki sabse best gift hai.' }
+        ];
+
+        function renderFlipCards() {
+            const container = document.getElementById('flip-cards-grid');
+            reasons.forEach(item => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flip-card h-44 sm:h-48';
+                wrapper.onclick = function () {
+                    this.classList.toggle('flipped');
+                };
+                wrapper.innerHTML = `
+                    <div class="flip-card-inner shadow-md rounded-3xl">
+                        <div class="flip-card-front bg-gradient-to-br ${item.color} border-2 border-white">
+                            <span class="text-4xl mb-2">${item.emoji}</span>
+                            <h3 class="font-display font-bold text-xl text-cocoa">${item.title}</h3>
+                            <span class="text-[11px] font-semibold text-cocoa/55 mt-2 bg-white/60 px-3 py-0.5 rounded-full">Tap to reveal</span>
+                        </div>
+                        <div class="flip-card-back bg-white border-2 border-roseSoft text-cocoa">
+                            <span class="text-2xl mb-1.5">💕</span>
+                            <p class="font-body font-semibold text-sm sm:text-base leading-relaxed">${item.back}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(wrapper);
+            });
+        }
+
+        /* ------------------------------------------
+           9. VIBE METER MINI-GAME
+        ------------------------------------------- */
+        function updateVibe(val) {
+            const emojiEl = document.getElementById('vibe-emoji');
+            const textEl = document.getElementById('vibe-text');
+            val = Number(val);
+
+            if (val < 30) {
+                emojiEl.textContent = '😴';
+                textEl.textContent = 'Aaj thodi shaant lag rahi ho... Chalo chocolate ya cake khilata hoon! 🍫';
+            } else if (val < 65) {
+                emojiEl.textContent = '😊';
+                textEl.textContent = 'Cute si smile on hai! Abhi toh bas party shuru hui hai! 🌸';
+            } else if (val < 92) {
+                emojiEl.textContent = '🤩';
+                textEl.textContent = 'Pure room mein ghoom-ghoom kar dance chal raha hai! 💃✨';
+            } else {
+                emojiEl.textContent = '🚀';
+                textEl.textContent = 'WARNING: Unlimited energy detected! Rocket ki tarah fudak rahi ho! 🐰🎉';
+            }
+
+            emojiEl.style.transform = 'scale(1.18)';
+            setTimeout(() => { emojiEl.style.transform = 'scale(1)'; }, 180);
+        }
+
+        function setVibePreset(val, event) {
+            document.getElementById('vibe-slider').value = val;
+            updateVibe(val);
+            if (event) spawnEmojiBurst(event, ['✨', '💖', '🐰', '🎉', '⭐']);
+        }
+
+        function spawnEmojiBurst(event, emojis) {
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+            for (let i = 0; i < 6; i++) {
+                const el = document.createElement('div');
+                el.className = 'emoji-pop text-2xl';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.setProperty('--tx', (Math.random() * 140 - 70) + 'px');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1200);
+            }
+        }
+
+        /* ------------------------------------------
+           10. CUSTOMIZABLE BIRTHDAY LETTER
+        ------------------------------------------- */
+        const LETTER_STORAGE_KEY = 'birthday_letter_chikuu_v3';
+        const defaultLetter = `My Dearest Chikuu (Shlesha),
+
+Happy Birthday! 🎂✨
+
+Tumhari sabse acchi baat pata hai kya hai? Tumhari woh nonstop energy, woh pure din fudakna, aur har chhoti cheez mein khushiyan dhoondhna! Tere aas-paas rehkar koi bhi boring nahi ho sakta.
+
+Mujhe tumhari NEET preparation aur hard work par bahut garv hai. Dil se dua hai ki ess baar tumhara NEET exam zaroor clear ho aur tum ek kamaal ki rank lekar aao — Future Dr. Shlesha Chaturvedi! 🩺🏆
+
+Dua hai ki tumhari zindagi hamesha aise hi hasti-khelti, chamakti aur khoobsurat rahe. Tum jo chaho, woh sab tumhe mile—dher saari khushiyan, ice cream, aur bahut saara pyaar!
+
+Thank you meri zindagi mein itni brightness aur cuteness laane ke liye, Chikuu.
+
+Hamesha tumhara ❤️`;
+
+        /* ------------------------------------------
+           10.5. FUTURE DR. CHIKUU BLESSING GENERATOR
+        ------------------------------------------- */
+        const neetBlessings = [
+            "All India Rank Loading...! 🏆✨",
+            "Future Dr. Shlesha Chaturvedi! 🩺💖",
+            "Tum kar sakti ho Chikuu, I believe in you! 🌟",
+            "Stethoscope aur White Coat tumpar bahut jachega! 👩‍⚕️",
+            "Ess baar NEET pakka clear hoga, top rank ke saath! 🎯",
+            "Mehnat tumhari, duaayein meri — success pakki hai! 🍀",
+            "Meri sabse hardworking aur cute future doctor! 💕"
+        ];
+        let lastBlessingIdx = 0;
+
+        function sendNeetBlessing(event) {
+            let idx = Math.floor(Math.random() * neetBlessings.length);
+            if (idx === lastBlessingIdx) idx = (idx + 1) % neetBlessings.length;
+            lastBlessingIdx = idx;
+
+            const el = document.getElementById('neet-blessing-text');
+            el.style.opacity = '0';
+            el.style.transform = 'scale(0.92)';
+            setTimeout(() => {
+                el.textContent = neetBlessings[idx];
+                el.style.opacity = '1';
+                el.style.transform = 'scale(1)';
+            }, 150);
+
+            burstConfetti(70);
+            spawnEmojiBurst(event, ['🩺', '🏆', '🍀', '✨', '💖', '👩‍⚕️']);
+            showToast('Good Luck Dr. Chikuu! 🍀', '🩺');
+        }
+
+        let currentLetter = defaultLetter;
+
+        function loadLetter() {
+            try {
+                const saved = localStorage.getItem(LETTER_STORAGE_KEY);
+                if (saved) currentLetter = saved;
+            } catch (e) {}
+            document.getElementById('letter-display').textContent = currentLetter;
+        }
+
+        function toggleLetterEdit() {
+            document.getElementById('letter-display').classList.add('hidden');
+            document.getElementById('edit-letter-btn').classList.add('hidden');
+            document.getElementById('letter-editor').classList.remove('hidden');
+            document.getElementById('letter-textarea').value = currentLetter;
+        }
+
+        function cancelLetterEdit() {
+            document.getElementById('letter-display').classList.remove('hidden');
+            document.getElementById('edit-letter-btn').classList.remove('hidden');
+            document.getElementById('letter-editor').classList.add('hidden');
+        }
+
+        function saveLetterEdit() {
+            const newText = document.getElementById('letter-textarea').value.trim();
+            if (newText) {
+                currentLetter = newText;
+                try {
+                    localStorage.setItem(LETTER_STORAGE_KEY, currentLetter);
+                } catch (e) {}
+                document.getElementById('letter-display').textContent = currentLetter;
+                showToast('Letter save ho gaya! 💌', '✨');
+            }
+            cancelLetterEdit();
+        }
+
+        /* ------------------------------------------
+           INITIALIZE ON LOAD
+        ------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            createBackgroundParticles();
+            renderFlipCards();
+            loadPhotos();
+            loadLetter();
+        });
+    </script>
+</body>
+</html>
