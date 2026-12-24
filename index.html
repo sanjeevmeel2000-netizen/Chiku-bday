@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Chikuu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg1: #fff5f8;
+      --bg2: #fce7f3;
+      --ink: #2b1924;
+      --muted: #6e4f62;
+      --rose: #ec4899;
+      --rose-dark: #be185d;
+      --gold: #f59e0b;
+      --card: rgba(255, 255, 255, 0.88);
+      --shadow: 0 18px 45px rgba(190, 24, 93, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top left, var(--bg2), var(--bg1) 55%, #fff);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Gift Gate */
+    .gate {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #2a0d22, #5c1642 55%, #9d174d);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 50;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .gate.hide {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+    .gift-btn {
+      font-size: 76px;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 28px;
+      padding: 18px 32px;
+      cursor: pointer;
+      animation: bounce 1.8s infinite;
+      margin-bottom: 18px;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .gate h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      margin-bottom: 8px;
+    }
+    .gate p { opacity: 0.9; max-width: 440px; margin-bottom: 22px; }
+    .open-btn {
+      background: linear-gradient(135deg, #f472b6, #e11d48);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.4);
+    }
+
+    /* Main Layout */
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+    .hero {
+      text-align: center;
+      padding: 36px 20px 28px;
+    }
+    .pill {
+      display: inline-block;
+      background: #ffe4ef;
+      color: var(--rose-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      color: var(--rose-dark);
+      line-height: 1.05;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 12px auto 22px;
+      font-size: 1.02rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff;
+      color: var(--rose-dark);
+      box-shadow: 0 8px 20px rgba(190, 24, 93, 0.1);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff;
+    }
+
+    section {
+      margin-top: 42px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    /* Cake */
+    .cake-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+    }
+    .cake {
+      position: relative;
+      width: 220px;
+      height: 135px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .candles {
+      display: flex;
+      gap: 18px;
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+    .candle {
+      width: 12px;
+      height: 36px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #f472b6 5px, #f472b6 10px);
+      border-radius: 6px;
+      position: relative;
+    }
+    .flame {
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(circle at 50% 70%, #fff, #facc15 45%, #f97316);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      position: absolute;
+      top: -21px;
+      left: -1px;
+      animation: flicker 0.35s infinite alternate;
+    }
+    .blown .flame { display: none; }
+    @keyframes flicker {
+      from { transform: scale(0.95) rotate(-2deg); }
+      to { transform: scale(1.08) rotate(3deg); }
+    }
+    .layer {
+      border-radius: 16px 16px 10px 10px;
+      box-shadow: inset 0 -6px rgba(0,0,0,0.08);
+    }
+    .top-layer { width: 170px; height: 48px; background: #fbcfe8; }
+    .bot-layer { width: 215px; height: 58px; background: #f472b6; margin-top: -6px; }
+
+    /* Polaroid Gallery */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 20px;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s ease;
+    }
+    .polaroid:hover { transform: translateY(-4px); }
+    .frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #ffe4ef, #fef3c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(43, 25, 36, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: var(--ink);
+      text-align: center;
+      border: none;
+      background: transparent;
+      width: 100%;
+      outline: none;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .mini-btn {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #f9a8d4;
+      background: #fdf2f8;
+      color: var(--rose-dark);
+      cursor: pointer;
+    }
+
+    /* Vibe Meter */
+    .meter-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 520px;
+    }
+    input[type="range"] { accent-color: var(--rose-dark); width: 100%; }
+
+    /* Flip Cards */
+    .flips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .flip {
+      background: #fff0f6;
+      border: 1px solid #fbcfe8;
+      border-radius: 18px;
+      padding: 20px;
+      min-height: 130px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* NEET Box */
+    .neet {
+      background: linear-gradient(135deg, #fdf2f8, #eff6ff);
+      border: 1px solid #bfdbfe;
+    }
+    .neet-quote {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #1e3a8a;
+      margin: 12px 0 16px;
+    }
+
+    /* Letter */
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      border-radius: 16px;
+      border: 1px solid #f9a8d4;
+      padding: 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background: #fffdfd;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="gate" id="gate">
+    <button class="gift-btn" onclick="openSurprise()" aria-label="Open gift">🎁</button>
+    <h1>Happy Birthday, Chikuu!</h1>
+    <p>Shlesha Chaturvedi — tumhare liye ek chhota sa pyaar, masti aur duaon bhara surprise.</p>
+    <button class="open-btn" onclick="openSurprise()">Tap to Open Surprise ✨</button>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="pill">🎂 Special Edition • Shlesha Chaturvedi</span>
+      <h1>Happy Birthday, Chikuu</h1>
+      <p>Pure din fudakne wali, sabse cute aur meri sabse favourite insan — aaj ka din sirf tumhara hai.</p>
+      <div class="toolbar">
+        <button class="btn primary" onclick="burstConfetti()">🎉 Confetti</button>
+        <button class="btn" onclick="playTune()">🎵 Birthday Tune</button>
+        <button class="btn" onclick="addSlot()">➕ Add Photo Slot</button>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="sec-title">🎂 Virtual Cake Cutting</h2>
+      <p class="sec-sub">Ek wish mango aur candles blow karo!</p>
+      <div class="cake-box">
+        <div class="cake" id="cake">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="layer top-layer"></div>
+          <div class="layer bot-layer"></div>
+        </div>
+        <button class="btn primary" id="blowBtn" onclick="toggleCandles()">🕯️ Blow Candles</button>
+        <p id="cakeMsg" style="color: var(--rose-dark); font-weight: 600;"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">📸 Chikuu Polaroid Gallery</h2>
+      <p class="sec-sub">Har frame par tap karke photo lagao (captions bhi edit kar sakte ho).</p>
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <div class="grid" id="gallery"></div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">⚡ Aaj Kitna Fudak Rahi Ho?</h2>
+      <p class="sec-sub">Slider slide karke apna aaj ka level set karo.</p>
+      <div class="meter-wrap">
+        <input type="range" min="10" max="100" value="95" id="vibeRange" oninput="updateVibe()" />
+        <div id="vibeText" style="font-weight: 600; color: var(--rose-dark);">95% — Full Chikuu energy! 🐇✨</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">💌 Little Things About You</h2>
+      <p class="sec-sub">Cards par tap karke flip karo.</p>
+      <div class="flips" id="flips"></div>
+    </section>
+
+    <section class="neet">
+      <h2 class="sec-title">🩺 Future Dr. Chikuu — NEET Wish</h2>
+      <p class="sec-sub">Is baar NEET clear aur top rank — poora bharosa hai tum par.</p>
+      <div class="neet-quote" id="neetQuote">White coat aur stethoscope tumhara intezaar kar rahe hain, Dr. Shlesha!</div>
+      <button class="btn primary" onclick="nextBlessing()">🍀 Send Good Luck & Blessing</button>
+    </section>
+
+    <section>
+      <h2 class="sec-title">✍️ Birthday Love Letter</h2>
+      <p class="sec-sub">Dil ki baat yahan likhi hai — zaroorat ho toh edit bhi kar sakte ho.</p>
+      <textarea id="letter">Happy Birthday meri pyaari Chikuu (Shlesha)!
+
+Tumhare aane se meri duniya mein hamesha rang aur masti rehti hai. Pure din fudakna, chhoti si baat pe hasna, aur phir bhi apne sapno ke liye itni mehnat karna — mujhe tum par bahut garv hai.
+
+Is baar NEET zaroor crack hoga aur tum apni dream rank laogi. Bas aise hi muskurati rehna, hamesha.</textarea>
+    </section>
+  </main>
+
+  <script>
+    const PHOTOS_KEY = 'chikuu_bday_photos_v1';
+    const DEFAULT_ITEMS = [
+      { caption: 'Sukoon wali smile 🌸', hint: 'Yellow kurti • River' },
+      { caption: 'Golden hour jaadu ✨', hint: 'Tika & smile' },
+      { caption: 'Lights se bhi roshan 🖤', hint: 'Black & gold' },
+      { caption: 'Pure cuteness overload 🥰', hint: 'Home vibes' },
+      { caption: 'Dil pighal gaya 😍', hint: 'Cafe pose' },
+      { caption: 'Bindi aur hasi 💖', hint: 'Floral kurti' },
+      { caption: 'Ghani naughty ho rhi ho! 😉', hint: 'Close-up selfie' },
+      { caption: 'Meri dream girl 🩵', hint: 'Blue suit' }
+    ];
+
+    const FLIP_ITEMS = [
+      ['Tap: Subah ka mood?', ' Bina coffee ke bhi full fudakna! 🐇'],
+      ['Tap: Sabse bada weapon?', ' Ek chhoti si smile 😊'],
+      ['Tap: Future title?', ' Dr. Shlesha Chaturvedi 🩺'],
+      ['Tap: Mera promise?', ' Har rank aur har din saath 🤍']
+    ];
+
+    const BLESSINGS = [
+      'White coat aur stethoscope tumhara intezaar kar rahe hain, Dr. Shlesha!',
+      'Bio, Chem, Physics — sab tumhare saamne surrender karenge. Rank pakki! 🎯',
+      'Aaj ki raat ki mehnat, kal ka sabse bada proud moment banegi. ✨',
+      'Bhagwan kare is baar NEET mein tumhara naam top list mein chamke! 🙏'
+    ];
+
+    let photos = JSON.parse(localStorage.getItem(PHOTOS_KEY) || 'null') ||
+      DEFAULT_ITEMS.map((d) => ({ ...d, src: '' }));
+    let activeIndex = null;
+    let blessingIdx = 0;
+
+    function savePhotos() {
+      try { localStorage.setItem(PHOTOS_KEY, JSON.stringify(photos)); } catch (_) {}
+    }
+
+    function openSurprise() {
+      document.getElementById('gate').classList.add('hide');
+      burstConfetti();
+      playTune();
+    }
+
+    function renderGallery() {
+      const el = document.getElementById('gallery');
+      el.innerHTML = '';
+      photos.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid';
+        card.innerHTML = `
+          <div class="frame" onclick="pickPhoto(${i})">
+            <span class="badge">Photo ${i + 1}</span>
+            ${item.src
+              ? `<img src="${item.src}" alt="Photo ${i + 1}" />`
+              : `<div><div style="font-size:1.8rem;">📷</div><div style="font-size:0.84rem;font-weight:600;color:#9d174d;">Tap to upload</div><div style="font-size:0.74rem;color:#6e4f62;margin-top:2px;">${item.hint || ''}</div></div>`
+            }
+          </div>
+          <input class="caption" value="${item.caption.replace(/"/g, '&quot;')}" onchange="updateCaption(${i}, this.value)" />
+          <div class="card-actions">
+            <button class="mini-btn" onclick="pickPhoto(${i})">🔄 Replace</button>
+            <button class="mini-btn" onclick="removePhoto(${i})">× Remove</button>
+          </div>
+        `;
+        el.appendChild(card);
+      });
+    }
+
+    function pickPhoto(i) {
+      activeIndex = i;
+      const input = document.getElementById('fileInput');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || activeIndex === null) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        photos[activeIndex].src = reader.result;
+        savePhotos();
+        renderGallery();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function updateCaption(i, val) {
+      photos[i].caption = val;
+      savePhotos();
+    }
+
+    function removePhoto(i) {
+      if (photos.length <= 1) {
+        photos[0].src = '';
+      } else {
+        photos.splice(i, 1);
+      }
+      savePhotos();
+      renderGallery();
+    }
+
+    function addSlot() {
+      photos.push({ caption: 'Ek aur yaad ✨', hint: 'Extra photo', src: '' });
+      savePhotos();
+      renderGallery();
+    }
+
+    function toggleCandles() {
+      const cake = document.getElementById('cake');
+      const btn = document.getElementById('blowBtn');
+      const msg = document.getElementById('cakeMsg');
+      const blown = cake.classList.toggle('blown');
+      if (blown) {
+        btn.textContent = '🕯️ Relight Candles';
+        msg.textContent = 'Yay! Wish poori hogi — Happy Birthday Chikuu! 🎉';
+        burstConfetti();
+      } else {
+        btn.textContent = '🕯️ Blow Candles';
+        msg.textContent = '';
+      }
+    }
+
+    function updateVibe() {
+      const v = Number(document.getElementById('vibeRange').value);
+      const label = v > 85 ? 'Full Chikuu energy! 🐇✨' : v > 55 ? 'Cute aur naughty mood 😉' : 'Thoda sa rest mode 💤';
+      document.getElementById('vibeText').textContent = `${v}% — ${label}`;
+    }
+
+    function renderFlips() {
+      const el = document.getElementById('flips');
+      FLIP_ITEMS.forEach(([front, back]) => {
+        const div = document.createElement('div');
+        div.className = 'flip';
+        div.textContent = front;
+        let flipped = false;
+        div.onclick = () => {
+          flipped = !flipped;
+          div.textContent = flipped ? back : front;
+          div.style.background = flipped ? '#fce7f3' : '#fff0f6';
+        };
+        el.appendChild(div);
+      });
+    }
+
+    function nextBlessing() {
+      blessingIdx = (blessingIdx + 1) % BLESSINGS.length;
+      document.getElementById('neetQuote').textContent = BLESSINGS[blessingIdx];
+      burstConfetti();
+    }
+
+    function playTune() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 523.25, 587.33, 523.25, 698.46, 659.25];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.16);
+          osc.stop(ctx.currentTime + idx * 0.16 + 0.3);
+        });
+      } catch (_) {}
+    }
+
+    function burstConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ec4899', '#f59e0b', '#8b5cf6', '#10b981', '#f43f5e'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 6,
+        vy: 2.5 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    renderGallery();
+    renderFlips();
+  </script>
+</body>
+</html>
